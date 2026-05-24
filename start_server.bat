@@ -41,10 +41,15 @@ echo [3/4] Setting up adb forwards...
 "%ADB%" forward tcp:%CTL% localabstract:%CTLNAME% 1>nul
 
 rem --- device Wi-Fi IP (wlan0) for LAN access ---
+rem Run adb to a temp file first: quoting a (possibly space-containing) exe path
+rem together with a pipe inside for /f breaks cmd parsing on some systems.
 set DEVIP=
-for /f "tokens=2 delims= " %%a in ('"%ADB%" shell ip -f inet addr show wlan0 2^>nul ^| findstr /c:"inet "') do (
+set "MB_IPTMP=%TEMP%\modbridge_ip.txt"
+"%ADB%" shell ip -f inet addr show wlan0 >"%MB_IPTMP%" 2>nul
+for /f "tokens=2 delims= " %%a in ('findstr /c:"inet " "%MB_IPTMP%"') do (
     if not defined DEVIP for /f "tokens=1 delims=/" %%b in ("%%a") do set DEVIP=%%b
 )
+del "%MB_IPTMP%" 2>nul
 
 echo.
 echo [4/4] Starting the background leash holder...
