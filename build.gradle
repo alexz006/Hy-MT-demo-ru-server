@@ -1,0 +1,4 @@
+// Root project — only declares the Android Application plugin version.
+plugins {
+    id 'com.android.application' version '8.13.2' apply false
+}

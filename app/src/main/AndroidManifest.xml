@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This manifest only exists so the module compiles into an APK we can harvest
+  the dex from. The <service> is NOT declared here — it is injected into the
+  HOST app's AndroidManifest.xml by _build.sh. Nothing here ships to the device.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="modbridge-helper" />
+</manifest>

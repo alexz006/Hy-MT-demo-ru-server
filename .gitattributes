@@ -1,0 +1,17 @@
+# Normalize line endings so scripts work after a fresh clone.
+* text=auto eol=lf
+
+# Windows scripts need CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Unix shell scripts must stay LF (CRLF breaks the bash shebang)
+*.sh    text eol=lf
+gradlew text eol=lf
+
+# Binaries
+*.jar binary
+*.apk binary
+*.zip binary
+*.dll binary
+*.png binary

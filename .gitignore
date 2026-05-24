@@ -1,0 +1,25 @@
+# Gradle / build output
+.gradle/
+build/
+app/build/
+_out/
+
+# Android Studio / IDE
+.idea/
+*.iml
+
+# Machine-specific (SDK path, etc.)
+local.properties
+
+# Signed APK and release artifacts — published as GitHub Release assets,
+# not committed to the repo.
+*.apk
+*.idsig
+*.zip
+release/
+
+# Bundled adb is copied into the release zip at packaging time by
+# make_release.sh; it must never be committed.
+adb.exe
+AdbWinApi.dll
+AdbWinUsbApi.dll

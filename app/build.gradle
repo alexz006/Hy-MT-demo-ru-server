@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.modbridge'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "org.modbridge"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Pure-Java, no resources, no R/BuildConfig — keeps the produced dex to
+    // ONLY our org.modbridge.* classes so injection into the host stays clean.
+    buildFeatures {
+        buildConfig false
+        resValues false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No dependencies on purpose: the helper talks to the host app's engine via
+// reflection (see EngineBridge), and uses only the Android framework (android.jar).
+dependencies { }
